@@ -1,0 +1,56 @@
+﻿@model List<VendorOnboardingSystem.Models.Vendor>
+
+@{
+    ViewData["Title"] = "Rejected Vendors";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold text-danger">Rejected Vendors</h3>
+    <a href="/Admin/Dashboard" class="btn btn-secondary btn-sm">Back to Dashboard</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-danger text-white fw-bold">
+        Rejected Vendor List
+    </div>
+
+    <div class="card-body">
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info">
+                No rejected vendors.
+            </div>
+        }
+        else
+        {
+            <table class="table table-hover align-middle">
+                <thead class="table-danger">
+                    <tr>
+                        <th>Legal Name</th>
+                        <th>PAN</th>
+                        <th>Rejection Reason</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var v in Model)
+                    {
+                        <tr>
+                            <td>@v.LegalName</td>
+                            <td>@v.PAN</td>
+                            <td>@v.RejectionReason</td>
+                            <td>
+                                <span class="badge bg-danger">
+                                    Rejected
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+    </div>
+</div>

@@ -1,0 +1,19 @@
+﻿@{
+    ViewData["Title"] = "Invalid Invitation";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">Invalid Invitation Link</h4>
+            </div>
+            <div class="card-body text-center">
+                <i class="bi bi-exclamation-triangle-fill text-danger" style="font-size: 4rem;"></i>
+                <p class="mt-3">@ViewBag.Error</p>
+                <p>Please contact the administrator for a new invitation link.</p>
+                <a href="/" class="btn btn-primary">Go to Home</a>
+            </div>
+        </div>
+    </div>
+</div>

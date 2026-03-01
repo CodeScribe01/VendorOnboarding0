@@ -1,0 +1,81 @@
+﻿@model VendorOnboardingSystem.ViewModels.InvitationVM
+
+@{
+    ViewData["Title"] = "Invite Vendor";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold text-primary">Send Registration Invitation</h3>
+    <div>
+        <a href="/Admin/Invitations" class="btn btn-info btn-sm">View All Invitations</a>
+        <a href="/Admin/Dashboard" class="btn btn-secondary btn-sm">Back to Dashboard</a>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white fw-bold">
+        New Invitation
+    </div>
+    <div class="card-body">
+        @if (ViewBag.Message != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @ViewBag.Message
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <strong>Error:</strong> @ViewBag.Error
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <form asp-action="InviteVendor" method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label fw-bold">Email Address</label>
+                <input asp-for="Email" class="form-control" type="email" placeholder="vendor@company.com" required />
+                <span asp-validation-for="Email" class="text-danger"></span>
+                <small class="form-text text-muted">The invitation link will be sent to this email.</small>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CompanyName" class="form-label fw-bold">Company Name (Optional)</label>
+                <input asp-for="CompanyName" class="form-control" placeholder="Enter company name" />
+                <small class="form-text text-muted">This will be pre-filled in the registration form.</small>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-envelope"></i> Send Invitation
+                </button>
+                <a asp-action="Dashboard" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header bg-light">
+        <h6 class="mb-0">How it works</h6>
+    </div>
+    <div class="card-body">
+        <ol class="mb-0">
+            <li>Enter vendor's email address and click "Send Invitation"</li>
+            <li>System generates a unique registration link (valid for 7 days)</li>
+            <li>Vendor receives email with the registration link</li>
+            <li>Vendor clicks link and completes registration form</li>
+            <li>Registration data is saved to your local database</li>
+        </ol>
+    </div>
+</div>
+
+@* Temporarily comment out scripts
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+*@

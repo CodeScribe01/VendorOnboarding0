@@ -1,0 +1,66 @@
+﻿@model VendorOnboardingSystem.Models.Vendor
+
+@{
+    ViewData["Title"] = "Vendor Details";
+}
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white fw-bold">
+        Vendor Details
+    </div>
+
+    <div class="card-body">
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <p><strong>Legal Name:</strong> @Model.LegalName</p>
+                <p><strong>PAN:</strong> @Model.PAN</p>
+                <p><strong>GSTIN:</strong> @Model.GSTIN</p>
+                <p><strong>Vendor Type:</strong> @Model.VendorType</p>
+            </div>
+
+            <div class="col-md-6">
+                <p>
+                    <strong>Status:</strong>
+                    @if (Model.Status == "Pending")
+                    {
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    }
+                    else if (Model.Status == "Approved")
+                    {
+                        <span class="badge bg-success">Approved</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Rejected</span>
+                    }
+                </p>
+
+                @if (!string.IsNullOrEmpty(Model.VendorCode))
+                {
+                    <p><strong>Vendor Code:</strong> @Model.VendorCode</p>
+                }
+            </div>
+        </div>
+
+        <hr />
+
+        <div class="d-flex gap-2">
+            <form method="post" asp-action="Approve" asp-route-id="@Model.VendorId">
+                <button type="submit" class="btn btn-success">
+                    Approve
+                </button>
+            </form>
+
+            <form method="post" asp-action="Reject" asp-route-id="@Model.VendorId" class="d-flex gap-2">
+                <input type="text" name="reason" class="form-control" placeholder="Rejection Reason" required />
+                <button type="submit" class="btn btn-danger">
+                    Reject
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<a href="/Admin/Dashboard" class="btn btn-secondary">Back</a>

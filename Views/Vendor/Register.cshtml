@@ -1,0 +1,122 @@
+﻿@model VendorOnboardingSystem.ViewModels.VendorRegistrationVM
+
+@{
+    ViewData["Title"] = "Vendor Registration";
+}
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (TempData["RegistrationToken"] != null)
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i>
+        You're using a registration link.
+        @if (!string.IsNullOrEmpty(ViewBag.InvitedCompany))
+        {
+            <span>Invited for: <strong>@ViewBag.InvitedCompany</strong></span>
+        }
+    </div>
+}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white fw-bold">
+        Vendor Registration Form
+        @if (TempData["RegistrationToken"] != null)
+        {
+            <span class="badge bg-info ms-2">Invited Registration</span>
+        }
+    </div>
+    <div class="card-body">
+
+        <form asp-action="Register" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <!-- Email field - empty for manual entry -->
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label fw-bold">Email Address <span class="text-danger">*</span></label>
+                <input asp-for="Email" class="form-control" type="email" placeholder="Enter your email address" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+                <small class="text-muted">Your working email for communication</small>
+            </div>
+
+            <!-- Legal Name - empty for manual entry -->
+            <div class="mb-3">
+                <label asp-for="LegalName" class="form-label fw-bold">Legal Name <span class="text-danger">*</span></label>
+                <input asp-for="LegalName" class="form-control" placeholder="Enter your legal name as per PAN" />
+                <span asp-validation-for="LegalName" class="text-danger"></span>
+            </div>
+
+            <!-- Rest of the form fields remain same -->
+            <div class="mb-3">
+                <label asp-for="PAN" class="form-label fw-bold">PAN <span class="text-danger">*</span></label>
+                <input asp-for="PAN" class="form-control" placeholder="Enter PAN number" />
+                <span asp-validation-for="PAN" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="GSTIN" class="form-label fw-bold">GSTIN <span class="text-muted"></span></label>
+                <input asp-for="GSTIN" class="form-control" placeholder="Enter GSTIN" />
+                <span asp-validation-for="GSTIN" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="VendorType" class="form-label fw-bold">Vendor Type <span class="text-danger">*</span></label>
+                <select asp-for="VendorType" class="form-control">
+                    <option value="">-- Select Vendor Type --</option>
+                    <option value="Individual">Individual</option>
+                    <option value="Proprietorship">Proprietorship</option>
+                    <option value="Partnership">Partnership</option>
+                    <option value="Private Limited">Private Limited</option>
+                    <option value="Public Limited">Public Limited</option>
+                </select>
+                <span asp-validation-for="VendorType" class="text-danger"></span>
+            </div>
+
+            <hr />
+            <h4>Bank Details</h4>
+
+            <div class="mb-3">
+                <label asp-for="AccountNumber" class="form-label fw-bold">Account Number <span class="text-danger">*</span></label>
+                <input asp-for="AccountNumber" class="form-control" placeholder="Enter bank account number" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="IFSC" class="form-label fw-bold">IFSC Code <span class="text-danger">*</span></label>
+                <input asp-for="IFSC" class="form-control" placeholder="Enter IFSC code" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="BankName" class="form-label fw-bold">Bank Name <span class="text-danger">*</span></label>
+                <input asp-for="BankName" class="form-control" placeholder="Enter bank name" />
+            </div>
+
+            <hr />
+            <h4>Documents</h4>
+
+            <div class="mb-3">
+                <label asp-for="PanFile" class="form-label fw-bold">PAN Card Copy <span class="text-danger">*</span></label>
+                <input type="file" asp-for="PanFile" class="form-control" accept=".pdf,.jpg,.jpeg,.png" />
+                <small class="text-muted">Allowed: PDF, JPG, PNG (Max 5MB)</small>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="GstFile" class="form-label fw-bold">GST Certificate <span class="text-muted"></span></label>
+                <input type="file" asp-for="GstFile" class="form-control" accept=".pdf,.jpg,.jpeg,.png" />
+                <small class="text-muted">Allowed: PDF, JPG, PNG (Max 5MB)</small>
+            </div>
+
+            <br />
+            <button type="submit" class="btn btn-primary">Submit Registration</button>
+            <a href="/" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
